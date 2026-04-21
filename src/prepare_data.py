@@ -26,6 +26,8 @@ def prepare(df: pd.DataFrame, test_size: float = 0.2):
     """
     df = df.copy()
 
+    df = df.drop_duplicates(subset=["image_hash"]).reset_index(drop=True)
+
     # One-hot encode the anatomical-site categorical.
     df = pd.get_dummies(df, columns=CATEGORICAL, drop_first=True)
 
